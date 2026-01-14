@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Direct Install App</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f172a">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .card {
+      max-width: 400px;
+      margin: auto;
+      background: #020617;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 24px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 10px 0;
+    }
+
+    p {
+      opacity: 0.8;
+      margin-bottom: 30px;
+    }
+
+    #installBtn {
+      display: none;
+      background: #2563eb;
+      border: none;
+      padding: 15px 25px;
+      color: white;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    #installBtn:hover {
+      background: #1d4ed8;
+    }
+
+    .note {
+      font-size: 14px;
+      opacity: 0.6;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="icon-192.png" class="logo">
+    <h1>My App</h1>
+    <p>اضغط الزر لتثبيت التطبيق مباشرة على جهازك</p>
+
+    <button id="installBtn">Direct Install</button>
+
+    <div class="note">
+      يعمل على Android (Chrome)
+    </div>
+  </div>
+
+  <script>
+    // تسجيل Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    });
+  </script>
+
+</body>
+</html>
